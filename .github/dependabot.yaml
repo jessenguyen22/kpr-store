@@ -1,6 +1,19 @@
+# Dependabot configuration for Kyperus
 version: 2
 updates:
-  - package-ecosystem: github-actions
+  # Track npm packages (Vite, GSAP, Lenis, etc.)
+  - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    # Ignore major versions to avoid breaking changes
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  
+  # GitHub Actions (disabled - không cần cho Shopify theme)
+  # - package-ecosystem: github-actions
+  #   directory: "/"
+  #   schedule:
+  #     interval: weekly
