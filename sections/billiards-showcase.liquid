@@ -1,0 +1,88 @@
+{% comment %}
+  Billiards Showcase Section
+  Demo section showcasing Preact component với GSAP animations
+
+  Usage: Add this section trong Theme Editor
+{% endcomment %}
+
+<section
+  class="billiards-section"
+  data-section-id="{{ section.id }}"
+  data-section-type="billiards-showcase"
+>
+  {%- comment -%} Load component-specific JS/CSS {%- endcomment -%}
+  {% render 'vite-tag' with 'billiards-showcase.js' %}
+
+  {%- comment -%} Preact component mount point {%- endcomment -%}
+  <div
+    class="billiards-showcase-root"
+    data-title="{{ section.settings.title | escape }}"
+    data-products="{{ section.settings.products | json }}"
+  ></div>
+</section>
+
+{% schema %}
+{
+  "name": "Billiards Showcase",
+  "tag": "section",
+  "class": "section-billiards-showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Premium Billiard Cues"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover our collection of professional billiard cues</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 3,
+      "label": "Products to show"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Billiards Showcase",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

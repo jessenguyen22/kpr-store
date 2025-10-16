@@ -1,0 +1,41 @@
+{
+  "_vendor-gsap-DKtf60Sy.js": {
+    "file": "vendor-gsap-DKtf60Sy.js",
+    "name": "vendor-gsap"
+  },
+  "_vendor-lenis-CYo8HTSz.js": {
+    "file": "vendor-lenis-CYo8HTSz.js",
+    "name": "vendor-lenis"
+  },
+  "_vendor-preact-Dj97Z9y2.js": {
+    "file": "vendor-preact-Dj97Z9y2.js",
+    "name": "vendor-preact"
+  },
+  "frontend/entrypoints/billiards-showcase.js": {
+    "file": "billiards-showcase-CJRchdbW.js",
+    "name": "billiards-showcase",
+    "src": "frontend/entrypoints/billiards-showcase.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-preact-Dj97Z9y2.js",
+      "_vendor-gsap-DKtf60Sy.js"
+    ]
+  },
+  "frontend/entrypoints/theme.js": {
+    "file": "theme-CUdnVLE-.js",
+    "name": "theme",
+    "src": "frontend/entrypoints/theme.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-lenis-CYo8HTSz.js"
+    ],
+    "css": [
+      "theme-BGALrfjq.css"
+    ]
+  },
+  "frontend/entrypoints/theme.scss": {
+    "file": "theme-BGALrfjq.css",
+    "src": "frontend/entrypoints/theme.scss",
+    "isEntry": true
+  }
+}

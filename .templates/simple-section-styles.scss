@@ -1,0 +1,25 @@
+// frontend/entrypoints/SECTION_NAME.scss
+
+.SECTION_NAME {
+  padding: 4rem 2rem;
+  
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  &__title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+  
+  &__content {
+    // Your styles here
+  }
+  
+  // Responsive
+  @media (max-width: 768px) {
+    padding: 2rem 1rem;
+  }
+}
