@@ -1,0 +1,87 @@
+{% render 'vite-tag' with 'cue-collection.js' %}
+
+<section class="cue-collection">
+  <div class="cue-collection__header">
+    <h2 class="cue-collection__title">{{ section.settings.title }}</h2>
+    <p class="cue-collection__subtitle">{{ section.settings.subtitle }}</p>
+  </div>
+
+  <div class="cue-collection__grid">
+    {% if section.settings.collection != blank %}
+      {% assign collection = section.settings.collection %}
+      {% for product in collection.products limit: section.settings.products_limit %}
+        <a href="{{ product.url }}" class="cue-card">
+          {% if product.featured_image %}
+            <img 
+              class="cue-card__image"
+              src="{{ product.featured_image | image_url: width: 600 }}"
+              alt="{{ product.featured_image.alt | escape }}"
+              width="600"
+              height="600"
+              loading="lazy"
+            >
+          {% else %}
+            <div class="cue-card__image"></div>
+          {% endif %}
+          
+          <div class="cue-card__content">
+            <h3 class="cue-card__title">{{ product.title }}</h3>
+            <p class="cue-card__price">{{ product.price | money }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    {% else %}
+      {% comment %} Placeholder cards for theme editor {% endcomment %}
+      {% for i in (1..3) %}
+        <div class="cue-card">
+          <div class="cue-card__image"></div>
+          <div class="cue-card__content">
+            <h3 class="cue-card__title">Sample Cue {{ i }}</h3>
+            <p class="cue-card__price">$299.00</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cue Collection",
+  "tag": "section",
+  "class": "section-cue-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Premium Cue Collection"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Handcrafted billiard cues for professionals and enthusiasts"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "label": "Number of products",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cue Collection"
+    }
+  ]
+}
+{% endschema %}
