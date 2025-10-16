@@ -28,7 +28,6 @@
 
     {% render 'meta-tags' %}
 
-    {%- comment -%} Dawn default scripts - commented out, using Vite instead
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
@@ -39,11 +38,10 @@
     {%- if settings.animations_reveal_on_scroll -%}
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-    {%- endcomment -%}
 
     {{ content_for_header }}
 
-    {%- comment -%} Vite assets loaded by vite-tag snippet {%- endcomment -%}
+    {%- comment -%} Vite assets - ADDITION to Dawn, not replacement {%- endcomment -%}
     {%- render 'vite-tag' with 'theme.js' -%}
     {%- render 'vite-tag' with 'theme.scss' -%}
 

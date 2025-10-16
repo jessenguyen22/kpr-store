@@ -39,6 +39,7 @@ export default defineConfig({
   build: {
     // Tối ưu hóa cho production
     minify: 'esbuild', // Dùng esbuild thay vì terser
+    emptyOutDir: false, // CRITICAL: Không xóa assets/ để giữ Dawn files
     rollupOptions: {
       output: {
         // Code splitting cho performance tốt hơn
