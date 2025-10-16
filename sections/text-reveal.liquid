@@ -1,0 +1,62 @@
+{% render 'vite-tag' with 'text-reveal.js' %}
+
+<section class="text-reveal text-reveal--{{ section.settings.color_scheme }}">
+  <div class="text-reveal__container">
+    {% if section.settings.title != blank %}
+      <h2 class="text-reveal__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    {% if section.settings.content != blank %}
+      <div class="text-reveal__content">
+        {{ section.settings.content }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Text Reveal",
+  "tag": "section",
+  "class": "section-text-reveal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Crafted for Perfection"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Every cue we craft is a masterpiece of precision and artistry. Our dedication to excellence ensures that each piece meets the highest standards of quality.</p><h3>Unmatched Quality</h3><p>From the finest materials to meticulous craftsmanship, we create billiard cues that professionals trust and enthusiasts admire.</p>"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "accent",
+          "label": "Accent Blue"
+        }
+      ],
+      "default": "dark"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text Reveal"
+    }
+  ]
+}
+{% endschema %}

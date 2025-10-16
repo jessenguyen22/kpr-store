@@ -1,4 +1,8 @@
 {
+  "_ScrollTrigger-BWsqEc1I.js": {
+    "file": "ScrollTrigger-BWsqEc1I.js",
+    "name": "ScrollTrigger"
+  },
   "_vendor-gsap-DKtf60Sy.js": {
     "file": "vendor-gsap-DKtf60Sy.js",
     "name": "vendor-gsap"
@@ -12,13 +16,14 @@
     "name": "vendor-preact"
   },
   "frontend/entrypoints/billiards-showcase.js": {
-    "file": "billiards-showcase-CJRchdbW.js",
+    "file": "billiards-showcase-BiJxI-wg.js",
     "name": "billiards-showcase",
     "src": "frontend/entrypoints/billiards-showcase.js",
     "isEntry": true,
     "imports": [
       "_vendor-preact-Dj97Z9y2.js",
-      "_vendor-gsap-DKtf60Sy.js"
+      "_vendor-gsap-DKtf60Sy.js",
+      "_ScrollTrigger-BWsqEc1I.js"
     ]
   },
   "frontend/entrypoints/cue-collection.js": {
@@ -36,6 +41,24 @@
   "frontend/entrypoints/cue-collection.scss": {
     "file": "cue-collection-gSs9Z7No.css",
     "src": "frontend/entrypoints/cue-collection.scss",
+    "isEntry": true
+  },
+  "frontend/entrypoints/text-reveal.js": {
+    "file": "text-reveal-CS3IgO30.js",
+    "name": "text-reveal",
+    "src": "frontend/entrypoints/text-reveal.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-gsap-DKtf60Sy.js",
+      "_ScrollTrigger-BWsqEc1I.js"
+    ],
+    "css": [
+      "text-reveal-BCkRh54b.css"
+    ]
+  },
+  "frontend/entrypoints/text-reveal.scss": {
+    "file": "text-reveal-BCkRh54b.css",
+    "src": "frontend/entrypoints/text-reveal.scss",
     "isEntry": true
   },
   "frontend/entrypoints/theme.js": {

@@ -12,7 +12,7 @@
       {% for product in collection.products limit: section.settings.products_limit %}
         <a href="{{ product.url }}" class="cue-card">
           {% if product.featured_image %}
-            <img 
+            <img
               class="cue-card__image"
               src="{{ product.featured_image | image_url: width: 600 }}"
               alt="{{ product.featured_image.alt | escape }}"
@@ -23,7 +23,7 @@
           {% else %}
             <div class="cue-card__image"></div>
           {% endif %}
-          
+
           <div class="cue-card__content">
             <h3 class="cue-card__title">{{ product.title }}</h3>
             <p class="cue-card__price">{{ product.price | money }}</p>
