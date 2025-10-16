@@ -8,10 +8,17 @@
 npm run dev              # Terminal 1 - Vite (keep running)
 shopify theme dev        # Terminal 2 - Shopify preview
 
-# End of day
-npm run build            # Build for production
-git add . && git commit -m "message" && git push
+# End of day - CRITICAL: 2 STEPS!
+npm run build            # 1. Build assets
+shopify theme push       # 2. Push to Shopify (REQUIRED!)
+git add . && git commit -m "message" && git push  # 3. Save to Git (optional)
 ```
+
+### ⚠️ QUAN TRỌNG: Git ≠ Shopify!
+- **Git**: Lưu source code (backup, collaboration)
+- **Shopify**: Live theme (customer thấy)
+- **Git push KHÔNG tự động update Shopify!**
+- **Phải chạy `shopify theme push` mỗi lần deploy!**
 
 ---
 
@@ -233,6 +240,18 @@ chore: build, dependencies
 
 ## 🚀 Deployment Workflow
 
+### ⚠️ QUAN TRỌNG: GitHub Integration vs Vite Built Assets
+
+**Shopify GitHub Integration** tự động sync:
+- ✅ `.liquid` files
+- ✅ `config/*.json`
+- ✅ Static assets
+
+**NHƯNG không sync Vite built assets vì:**
+- Filenames có hash thay đổi mỗi build (`theme-ABC123.js`)
+- `vite-tag.liquid` auto-generated, không phải source code
+- GitHub có file cũ, Shopify cần file mới!
+
 ### Development → Staging → Production
 
 #### 1. Development (Local)
@@ -241,20 +260,36 @@ npm run dev          # Dev server with HMR
 shopify theme dev    # Preview locally
 ```
 
-#### 2. Staging (Theme Preview)
+#### 2. Commit Source Code
 ```bash
-npm run build                              # Build assets
-shopify theme push --theme="Staging Theme" # Push to staging
+# Git chỉ sync source files, KHÔNG sync built assets
+git add frontend/ sections/ config/ locales/
+git commit -m "Add new feature"
+git push origin main
+# → Shopify tự sync .liquid files qua GitHub Integration
 ```
-→ Test trên staging URL: `yourstore.myshopify.com/?preview_theme_id=XXX`
 
-#### 3. Production (Live Theme)
+#### 3. Build & Push Assets
 ```bash
-# Sau khi test OK trên staging
+# Build assets mới với hash mới
 npm run build
-shopify theme push --theme="Live Theme"    # Push to production
+
+# Push CHỈ built assets (vì Git không track chúng)
+shopify theme push --theme=127968968784 --only=assets/ --only=snippets/vite-tag.liquid
+```
+
+#### 4. Production (Live Theme)
+```bash
+# Sau khi test OK
+shopify theme push --theme="Live Theme" --only=assets/ --only=snippets/vite-tag.liquid
 # Hoặc publish trong Shopify Admin
 ```
+
+### 🎯 TL;DR Workflow:
+1. **Code** → Git push (Shopify tự sync `.liquid`)
+2. **Build** → Manual push assets (hash mới mỗi lần build)
+3. **Test** → Refresh browser
+4. **Repeat** ♻️
 
 ---
 
