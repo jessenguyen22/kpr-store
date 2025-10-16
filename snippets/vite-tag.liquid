@@ -7,6 +7,12 @@
   <script src="{{ 'billiards-showcase-CJRchdbW.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'vendor-preact-Dj97Z9y2.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
   <link rel="modulepreload" href="{{ 'vendor-gsap-DKtf60Sy.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+{% elsif path == "/frontend/entrypoints/cue-collection.js" or path == "cue-collection.js" %}
+  <script src="{{ 'cue-collection-DVcK-tqV.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'vendor-gsap-DKtf60Sy.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  {{ 'cue-collection-gSs9Z7No.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/entrypoints/cue-collection.scss" or path == "cue-collection.scss" %}
+  {{ 'cue-collection-gSs9Z7No.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/entrypoints/theme.js" or path == "theme.js" %}
   <script src="{{ 'theme-CUdnVLE-.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'vendor-lenis-CYo8HTSz.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
