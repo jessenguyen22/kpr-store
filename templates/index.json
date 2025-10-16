@@ -231,6 +231,16 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "cue_collection_XHEYWi": {
+      "type": "cue-collection",
+      "name": "Cue Collection",
+      "settings": {
+        "title": "Premium Cue Collection",
+        "subtitle": "Handcrafted billiard cues for professionals and enthusiasts",
+        "collection": "hybrid-collection",
+        "products_limit": 6
+      }
     }
   },
   "order": [
@@ -240,6 +250,7 @@
     "collage",
     "video",
     "multicolumn",
-    "billiards_showcase_HRaxnz"
+    "billiards_showcase_HRaxnz",
+    "cue_collection_XHEYWi"
   ]
 }
