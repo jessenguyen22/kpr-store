@@ -241,6 +241,15 @@
         "collection": "hybrid-collection",
         "products_limit": 6
       }
+    },
+    "text_reveal_6HrJUp": {
+      "type": "text-reveal",
+      "name": "Text Reveal",
+      "settings": {
+        "title": "Crafted for Perfection",
+        "content": "<p>Every cue we craft is a masterpiece of precision and artistry. Our dedication to excellence ensures that each piece meets the highest standards of quality.</p><h3>Unmatched Quality</h3><p>From the finest materials to meticulous craftsmanship, we create billiard cues that professionals trust and enthusiasts admire.</p>",
+        "color_scheme": "dark"
+      }
     }
   },
   "order": [
@@ -251,6 +260,7 @@
     "video",
     "multicolumn",
     "billiards_showcase_HRaxnz",
-    "cue_collection_XHEYWi"
+    "cue_collection_XHEYWi",
+    "text_reveal_6HrJUp"
   ]
 }
