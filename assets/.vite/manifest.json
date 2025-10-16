@@ -21,6 +21,23 @@
       "_vendor-gsap-DKtf60Sy.js"
     ]
   },
+  "frontend/entrypoints/cue-collection.js": {
+    "file": "cue-collection-DVcK-tqV.js",
+    "name": "cue-collection",
+    "src": "frontend/entrypoints/cue-collection.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-gsap-DKtf60Sy.js"
+    ],
+    "css": [
+      "cue-collection-gSs9Z7No.css"
+    ]
+  },
+  "frontend/entrypoints/cue-collection.scss": {
+    "file": "cue-collection-gSs9Z7No.css",
+    "src": "frontend/entrypoints/cue-collection.scss",
+    "isEntry": true
+  },
   "frontend/entrypoints/theme.js": {
     "file": "theme-CUdnVLE-.js",
     "name": "theme",
