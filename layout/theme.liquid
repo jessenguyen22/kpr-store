@@ -28,6 +28,7 @@
 
     {% render 'meta-tags' %}
 
+    {%- comment -%} Dawn default scripts - commented out, using Vite instead
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
@@ -38,6 +39,7 @@
     {%- if settings.animations_reveal_on_scroll -%}
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {%- endcomment -%}
 
     {{ content_for_header }}
 
