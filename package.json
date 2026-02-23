@@ -16,7 +16,7 @@
   "author": "Kyperus",
   "license": "ISC",
   "devDependencies": {
-    "@preact/preset-vite": "^2.10.2",
+    "@preact/preset-vite": "^2.10.3",
     "sass": "^1.93.2",
     "vite": "^6.4.0",
     "vite-plugin-shopify": "^4.0.2"
